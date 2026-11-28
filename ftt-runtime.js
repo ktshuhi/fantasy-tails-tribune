@@ -4,6 +4,22 @@
 (function () {
   'use strict';
 
+  // Phone fix: tighter masthead on small screens (applies to every edition).
+  (function mobileMasthead() {
+    if (document.getElementById('ftt-mob-mast')) return;
+    const s = document.createElement('style');
+    s.id = 'ftt-mob-mast';
+    s.textContent = '@media(max-width:759px){' +
+      '.ftg .orn-top{margin-top:6px;gap:8px}' +
+      '.ftg .orn-top i{font-size:13px}' +
+      '.ftg .mast-ct{padding:4px 0 0 !important}' +
+      '.ftg .mast-ct .mast-svg{width:82%;margin:0 auto}' +
+      '.ftg .folio2{margin-top:6px;padding:4px 2px;font-size:9.5px;letter-spacing:.08em}' +
+      '.ftg .folio2 span:nth-child(2){font-size:11px}' +
+      '}';
+    document.head.appendChild(s);
+  })();
+
   class DCLogic {
     constructor(props) { this.props = props || {}; this.state = {}; }
     setState(upd, cb) {
